@@ -35,8 +35,6 @@ PostgreSQL-এ **schema** হলো ডেটাবেসের ভিতরে 
 
 `WHERE` clause ব্যবহার করা হয় নির্দিষ্ট শর্ত অনুযায়ী ডেটা ফিল্টার করার জন্য। এটি শুধুমাত্র সেই রেকর্ডগুলো দেখায় যেগুলো নির্দিষ্ট শর্ত পূরণ করে।
 
-###xample
-
 ```sql
 SELECT * FROM books
 WHERE price > 30;
@@ -52,8 +50,6 @@ WHERE price > 30;
 
 এগুলো সাধারণত **pagination** এর জন্য ব্যবহার করা হয়।
 
-###xample
-
 ```sql
 SELECT * FROM books
 LIMIT 5 OFFSET 10;
@@ -64,8 +60,6 @@ LIMIT 5 OFFSET 10;
 ## How can you modify data using UPDATE statements?
 
 `UPDATE` স্টেটমেন্ট ব্যবহার করে টেবিলের বিদ্যমান ডেটা পরিবর্তন করা যায়।
-
-###xample
 
 ```sql
 UPDATE books
@@ -81,8 +75,6 @@ WHERE id = 1;
 
 `JOIN` ব্যবহার করা হয় একাধিক টেবিল থেকে সম্পর্কযুক্ত ডেটা একসাথে বের করার জন্য। এটি সাধারণত **Foreign Key এবং Primary Key** এর মাধ্যমে টেবিলগুলোকে সংযুক্ত করে।
 
-###xample
-
 ```sql
 SELECT customers.name, orders.quantity
 FROM orders
@@ -93,9 +85,7 @@ JOIN customers ON orders.customer_id = customers.id;
 
 ## Explain the GROUP BY clause and its role in aggregation operations
 
-`GROUP BY` clause ব্যবহার করা হয় ডেটাকে নির্দিষ্ট কলামের ভিত্তিতে গ্রুপ করার জন্য। এটি সাধারণত aggregate functions যেমন `COUNT`, `SUM`, `AVG` ইত্যাদির সাথে ব্যবহার করা হয়।
-
-###xample
+`GROUP BY` clause ব্যবহার করা হয় ডেটাকে নির্দিষ্ট কলামের ভিত্তিতে গ্রুপ করার জন্য। এটি সাধারণত aggregate functions সাথে ব্যবহার করা হয়।
 
 ```sql
 SELECT customer_id, COUNT(*)
@@ -106,14 +96,6 @@ GROUP BY customer_id;
 ---
 
 ## How can you calculate aggregate functions like COUNT(), SUM(), and AVG() in PostgreSQL?
-
-PostgreSQL-এ **aggregate functions** ব্যবহার করে ডেটার উপর বিভিন্ন ধরনের হিসাব করা যায়।
-
-* `COUNT()` → মোট রেকর্ডের সংখ্যা বের করে
-* `SUM()` → মোট যোগফল বের করে
-* `AVG()` → গড় মান বের করে
-
-###xample
 
 ```sql
 SELECT COUNT(*) FROM orders;
